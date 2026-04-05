@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Fantastic WL Remastered</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    overflow-x: hidden;
+    background: black;
+}
+
+/* HERO AVEC IMAGE + EFFET */
+.hero {
+    height: 100vh;
+    background: url("https://images.unsplash.com/photo-1502136969935-8d8eef54d77e") center/cover no-repeat;
+    position: relative;
+}
+
+/* OVERLAY GRADIENT */
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, rgba(0,0,0,0.8), rgba(0,0,0,0.95));
+}
+
+/* NAVBAR */
+nav {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    padding: 25px 60px;
+    z-index: 2;
+}
+
+nav h2 {
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+nav a {
+    margin-left: 25px;
+    text-decoration: none;
+    color: white;
+    opacity: 0.7;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    opacity: 1;
+}
+
+/* CONTENU */
+.content {
+    position: relative;
+    z-index: 2;
+    top: 20%;
+    padding-left: 100px;
+    max-width: 700px;
+}
+
+.content h1 {
+    font-size: 55px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+/* TEXTE ANIMÉ */
+.glow {
+    color: #38bdf8;
+    text-shadow: 0 0 20px #38bdf8;
+}
+
+/* PARAGRAPHE */
+.content p {
+    margin-top: 20px;
+    opacity: 0.8;
+}
+
+/* BOUTON PRINCIPAL */
+.btn-main {
+    margin-top: 30px;
+    padding: 18px 40px;
+    font-size: 18px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(45deg, #38bdf8, #0ea5e9);
+    color: black;
+    font-weight: 600;
+    transition: 0.3s;
+    box-shadow: 0 0 20px rgba(56,189,248,0.5);
+}
+
+.btn-main:hover {
+    transform: scale(1.1);
+}
+
+/* BOUTON 2 */
+.btn-secondary {
+    margin-top: 15px;
+    padding: 15px 30px;
+    background: transparent;
+    border: 1px solid white;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* SECTION FEATURES */
+.section {
+    background: #020617;
+    padding: 100px 40px;
+    text-align: center;
+}
+
+.section h2 {
+    font-size: 35px;
+}
+
+/* CARTES */
+.cards {
+    margin-top: 50px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: rgba(15,23,42,0.8);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    width: 250px;
+    border-radius: 20px;
+    transition: 0.3s;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.card:hover {
+    transform: translateY(-15px) scale(1.05);
+    box-shadow: 0 0 25px rgba(56,189,248,0.3);
+}
+
+/* ANIMATION SCROLL */
+.hidden {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: 1s;
+}
+
+.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="hero">
+
+<nav>
+    <h2>FWL</h2>
+    <div>
+        <a href="#">Accueil</a>
+        <a href="#">Features</a>
+        <a href="#">Discord</a>
+    </div>
+</nav>
+
+<div class="content">
+    <h1>
+        Bienvenue sur <span class="glow">Fantastic WL</span><br>
+        L'expérience Roblox ultime ⚡
+    </h1>
+
+    <p>
+        Pouvoirs, chaos, RP et effets visuels incroyables.
+    </p>
+
+    <button class="btn-main" onclick="jouer()">🎮 JOUER</button><br>
+    <button class="btn-secondary">📢 Discord</button>
+</div>
+
+</div>
+
+<div class="section hidden">
+    <h2>🔥 Ce que ton jeu offre</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>🔥 Pouvoirs</h3>
+            <p>Feu, rage, électricité</p>
+        </div>
+
+        <div class="card">
+            <h3>🌪️ Chaos</h3>
+            <p>Tempêtes et destruction</p>
+        </div>
+
+        <div class="card">
+            <h3>🎭 RP</h3>
+            <p>Immersion totale</p>
+        </div>
+
+        <div class="card">
+            <h3>⚡ Effets</h3>
+            <p>Visuels incroyables</p>
+        </div>
+    </div>
+</div>
+
+<script>
+function jouer() {
+    window.location.href = "https://www.roblox.com/fr/users/5862799554/profile";
+}
+
+/* ANIMATION SCROLL */
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting){
+            entry.target.classList.add("show");
+        }
+    });
+});
+
+document.querySelectorAll(".hidden").forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
